@@ -50,7 +50,7 @@ const Header = () => {
       }`}>
           <nav className='w-full max-w-7xl mx-auto px-6'>
               <div className='flex items-center justify-between'>
-              <Link href="/" className={`hover:opacity-80 transition-all duration-300 mr-8 lg:mr-16 ${isHomePage ? 'opacity-100' : 'opacity-90'}`} >
+              <Link href="/" className={`hover:opacity-80 transition-all duration-300 mr-6 ${isHomePage ? 'opacity-100' : 'opacity-90'}`} >
               <motion.img
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.2 }}
@@ -61,32 +61,32 @@ const Header = () => {
               </Link>
 
               {/* Desktop Menu */}
-              <ul className='hidden lg:flex items-center xl:gap-8 gap-4'>
+              <ul className='hidden xl:flex items-center gap-1'>
                   <li>
-                      <NavLink href="/about-institute" className='text-base whitespace-nowrap px-4 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group' >
+                      <NavLink href="/about-institute" className='text-[15px] whitespace-nowrap px-3 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group' >
                           About The Institute
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </NavLink>
                   </li>
                   <li>
-                      <NavLink href="/new-premises-appeal" className='text-base whitespace-nowrap px-4 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
+                      <NavLink href="/new-premises-appeal" className='text-[15px] whitespace-nowrap px-3 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
                           New Premises Appeal
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </NavLink>
                   </li>
                   <li>
-                      <NavLink href="/events" className='text-base whitespace-nowrap px-4 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
+                      <NavLink href="/events" className='text-[15px] whitespace-nowrap px-3 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
                           Events
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </NavLink>
                   </li>
                   <li className='relative group'>
-                      <span className='text-lg font-semibold whitespace-nowrap px-4 text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative cursor-pointer'>
+                      <span className='text-[15px] font-semibold whitespace-nowrap px-3 text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative cursor-pointer'>
                           Services
                           <svg className="w-4 h-4 ml-1 transition-transform duration-300 group-hover:rotate-180 inline" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                           </svg>
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </span>
                       <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 invisible opacity-0 transform -translate-y-2 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0">
                           <ul className='py-2'>
@@ -139,19 +139,19 @@ const Header = () => {
                       </div>
                   </li>
                   <li>
-                      <NavLink href="/schedule" className='text-base whitespace-nowrap px-4 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
+                      <NavLink href="/schedule" className='text-[15px] whitespace-nowrap px-3 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
                           Programme Schedule
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </NavLink>
                   </li>
                   <li>
-                      <NavLink href="/contact" className='text-base whitespace-nowrap px-4 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
+                      <NavLink href="/contact" className='text-[15px] whitespace-nowrap px-3 font-medium text-gray-700 hover:text-[#1b5e3f] transition-all duration-300 relative group'>
                           Contact
-                          <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                          <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#1b5e3f] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                       </NavLink>
                   </li>
                   <li>
-                      <Link href="/donate" className='ml-4 px-6 py-2.5 bg-gradient-to-r from-[#1b5e3f] to-[#237a4f] text-white rounded-full font-semibold text-base hover:shadow-lg hover:scale-105 transition-all duration-300'>
+                      <Link href="/donate" className='ml-2 px-5 py-2.5 whitespace-nowrap bg-gradient-to-r from-[#1b5e3f] to-[#237a4f] text-white rounded-full font-semibold text-base hover:shadow-lg hover:scale-105 transition-all duration-300'>
                           Donate
                       </Link>
                   </li>
@@ -159,7 +159,7 @@ const Header = () => {
 
               {/* Mobile Menu Button */}
               <button
-                className="lg:hidden relative w-12 h-12 flex flex-col justify-center items-center focus:outline-none z-[60] hover:bg-gray-100 rounded-lg transition-colors"
+                className="xl:hidden relative w-12 h-12 flex flex-col justify-center items-center focus:outline-none z-[60] hover:bg-gray-100 rounded-lg transition-colors"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 onClick={handleToggleMenu}
@@ -176,7 +176,7 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
+        <div className="xl:hidden fixed inset-0 z-50 flex">
           {/* Overlay */}
           <div
             className="absolute inset-0 bg-black/70 cursor-pointer"
