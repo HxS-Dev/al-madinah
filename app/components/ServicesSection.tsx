@@ -9,7 +9,6 @@ interface Service {
   description: string;
   image: string;
   link: string;
-  icon: string;
   gradient: string;
 }
 
@@ -27,7 +26,6 @@ const ServicesSection = ({ showTitle = true, isHomepage = false, className = '' 
       description: "Learn the basics of your Din in an enjoyable environment. Emphasis on Ta’leem (authentic education) with Tarbiyah (spiritual and moral nurturing).",
       image: '/images/service-madrasah.jpeg',
       link: '/madrasah-al-madinah',
-      icon: '🕌',
       gradient: 'from-[#1b5e3f] to-[#237a4f]'
     },
     {
@@ -36,7 +34,6 @@ const ServicesSection = ({ showTitle = true, isHomepage = false, className = '' 
       description: 'Join our comprehensive Ḥifẓ Programme for students aged 10+ with emphasis on Tajweed (Correct intonation and phonetics) and Tarbiyah.',
       image: '/images/service-hifz.jpg',
       link: '/hifz',
-      icon: '📖',
       gradient: 'from-emerald-500 to-teal-600'
     },
     {
@@ -45,7 +42,6 @@ const ServicesSection = ({ showTitle = true, isHomepage = false, className = '' 
       description: 'Structured courses for adults who are keen to enhance their basic Islamic knowledge. Taught by qualified ‘Ulamā.',
       image: '/images/service-adult-classes.jpg',
       link: '/adult-islamic-studies',
-      icon: '👨‍🏫',
       gradient: 'from-blue-500 to-indigo-600'
     },
     {
@@ -54,7 +50,6 @@ const ServicesSection = ({ showTitle = true, isHomepage = false, className = '' 
       description: 'Comprehensive set by step guidance for ‘Umrah & Ḥajj journeys delivered by experienced qualified ‘Ulamā.',
       image: '/images/service-hajj.jpg',
       link: '/hajj-umrah',
-      icon: '🕋',
       gradient: 'from-purple-500 to-violet-600'
     }
   ];
@@ -132,13 +127,6 @@ const ServicesSection = ({ showTitle = true, isHomepage = false, className = '' 
                     />
                     {/* Gradient Overlay */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-80 transition-all duration-500`} />
-                    
-                    {/* Icon Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="text-4xl text-white transform scale-0 group-hover:scale-100 transition-transform duration-500">
-                        {service.icon}
-                      </div>
-                    </div>
                   </div>
 
                   {/* Content Section */}

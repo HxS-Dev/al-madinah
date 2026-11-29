@@ -2,21 +2,26 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import { motion } from 'framer-motion';
+import { useFormSubmit } from '../../lib/useFormSubmit';
+import HoneypotField from '../../components/HoneypotField';
+
+const emptyForm = {
+  firstName: '',
+  surname: '',
+  email: '',
+  contact: '',
+  address: '',
+  postCode: '',
+  cause: '',
+  donationAmount: '',
+  modeOfDonation: '',
+  dateOfDonation: '',
+  giftAidConsent: false
+};
 
 const Donate = () => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    surname: '',
-    email: '',
-    contact: '',
-    address: '',
-    postCode: '',
-    cause: '',
-    donationAmount: '',
-    modeOfDonation: '',
-    dateOfDonation: '',
-    giftAidConsent: false
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const { status, error, submit, honeypot, setHoneypot } = useFormSubmit('/api/gift-aid');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -26,10 +31,9 @@ const Donate = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
+    if (await submit(formData)) setFormData(emptyForm);
   };
 
   const donationMethods = [
@@ -260,7 +264,13 @@ const Donate = () => {
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-8 lg:p-12"
           >
-            <form onSubmit={handleSubmit} className='space-y-6'>
+            {status === 'success' ? (
+              <p className='text-center text-lg text-[#1b5e3f] font-semibold py-8'>
+                JazakAllah, your Gift Aid form has been received.
+              </p>
+            ) : (
+            <form onSubmit={handleSubmit} className='space-y-6 relative'>
+              <HoneypotField value={honeypot} onChange={setHoneypot} />
               {/* Personal Information */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -466,15 +476,19 @@ const Donate = () => {
               </div>
 
               {/* Submit Button */}
+              {error && <p className='text-sm text-red-600'>{error}</p>}
+
               <motion.button 
                 type="submit"
+                disabled={status === 'submitting'}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className='w-full py-4 px-8 bg-gradient-to-r from-[#1b5e3f] to-[#237a4f] text-white font-bold text-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:from-[#134d32] hover:to-[#1b5e3f]'
+                className='w-full py-4 px-8 bg-gradient-to-r from-[#1b5e3f] to-[#237a4f] text-white font-bold text-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:from-[#134d32] hover:to-[#1b5e3f] disabled:opacity-60 disabled:cursor-not-allowed'
               >
-                Submit Gift Aid Form
+                {status === 'submitting' ? 'Submitting...' : 'Submit Gift Aid Form'}
               </motion.button>
             </form>
+            )}
           </motion.div>
         </div>
       </section>

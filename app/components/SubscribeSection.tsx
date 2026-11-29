@@ -1,7 +1,18 @@
+'use client'
 import Image from 'next/image'
-import React from 'react'
+import React, { useState } from 'react'
+import { useFormSubmit } from '../lib/useFormSubmit'
+import HoneypotField from './HoneypotField'
 
 const SubscribeSection = () => {
+  const [email, setEmail] = useState('')
+  const { status, error, submit, honeypot, setHoneypot } = useFormSubmit('/api/subscribe')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (await submit({ email })) setEmail('')
+  }
+
   return (
     <section className="w-full lg:py-12 py-8 relative">
       <div className="absolute inset-0 bg-[url(/images/bg-2.png)] bg-repeat bg-center opacity-10"></div>
@@ -32,20 +43,31 @@ const SubscribeSection = () => {
         <br /><br />
         Receive directly through your letterbox. No Fee. No difficulty
       </p>
-      <form data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" className="flex w-full flex-col sm:flex-row items-center justify-center gap-3">
+      {status === 'success' ? (
+        <p className="text-base text-primary font-medium">
+          JazakAllah, you are subscribed. We will be in touch shortly.
+        </p>
+      ) : (
+      <form onSubmit={handleSubmit} data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" className="relative flex w-full flex-col sm:flex-row items-center justify-center gap-3">
+        <HoneypotField value={honeypot} onChange={setHoneypot} />
         <input
           type="email"
           required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email address"
           className="w-full max-w-80 px-4 py-2.5 rounded border border-gray-1400 focus:outline-none focus:ring-2 focus:ring-primary text-gray-1200 bg-white transition-all duration-300 text-sm"
         />
         <button
           type="submit"
-          className="inline-flex bg-gradient-to-l to-blue-cyan from-cyan-1000 cursor-pointer font-medium rounded text-white px-5 py-2.5 text-sm transition-colors duration-500 hover:from-blue-cyan hover:to-cyan-1000"
+          disabled={status === 'submitting'}
+          className="disabled:opacity-60 disabled:cursor-not-allowed inline-flex bg-gradient-to-l to-blue-cyan from-cyan-1000 cursor-pointer font-medium rounded text-white px-5 py-2.5 text-sm transition-colors duration-500 hover:from-blue-cyan hover:to-cyan-1000"
         >
-          Subscribe
+          {status === 'submitting' ? 'Subscribing...' : 'Subscribe'}
         </button>
       </form>
+      )}
+      {error && <p className="text-sm text-red-600 mt-3">{error}</p>}
     </div>
   </section>
   )

@@ -166,7 +166,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative w-full lg:py-40 py-14 z-10">
+      <section className="relative w-full lg:pt-40 lg:pb-20 pt-14 pb-7 z-10">
         <div className="relative w-full max-w-[1440px] mx-auto px-5">
           <div className="text-center pb-16">
             <h2
@@ -235,7 +235,7 @@ export default function Home() {
       </section>
 
       {/* Our Premises Section */}
-      <section className="relative w-full lg:py-40 py-14 z-10">
+      <section className="relative w-full lg:pt-20 lg:pb-40 pt-7 pb-14 z-10">
         <div className="relative w-full max-w-[1440px] mx-auto px-5">
           <div className="text-center pb-16">
           <h2 className='text-3xl lg:text-5xl font-bold text-gray-900 mb-6'>

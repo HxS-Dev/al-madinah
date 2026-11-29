@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Metadata } from "next";
+import ContactForm from '@/app/components/ContactForm';
 
 
 export const metadata: Metadata = {
@@ -62,26 +63,7 @@ const Contact = () => {
             <div className="w-full md:w-2/3">
 
             <h2 className='text-xl md:text-[30px] font-bold text-primary font-poppins text-center pb-4'>Contact Form</h2>
-            <form className='w-full space-y-4 md:space-y-6'>
-              <input type="text" 
-              name='name'
-               placeholder='Name'
-              className='w-full border border-gray-400 rounded py-2 px-4' />
-
-                <input type="email" 
-                name='email'
-                required
-               placeholder='Email'
-              className='w-full border border-gray-400 rounded py-2 px-4' />
-
-              <textarea name="message" id="message"
-               className='h-[120px] md:h-[150px] border border-gray-400 rounded py-2 px-4 w-full'
-               placeholder='Message'
-              ></textarea>
-
-              <button type='submit' className='bg-primary text-white text-base font-medium w-full py-2 rounded transition-all duration-300 hover:bg-transparent border border-primary hover:text-primary cursor-pointer'>Send</button>
-
-            </form>
+            <ContactForm />
             
             </div>
 
