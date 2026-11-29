@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { EMAIL_REGEX, escapeHtml, sendSiteEmail } from '@/app/lib/mailer';
+import { EMAIL_REGEX, escapeHtml, hasOversizedField, sendSiteEmail } from '@/app/lib/mailer';
 
 interface BookItem {
   bookTitle: string;
@@ -52,13 +52,22 @@ export async function POST(request: NextRequest) {
     if (!fullName || !email || !mobile || !streetAddress || !cityTown || !postCode) {
       return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 });
     }
-    if (!books || books.length === 0) {
+    if (hasOversizedField(body as unknown as Record<string, unknown>, 500)) {
+      return NextResponse.json({ error: 'One of the fields is too long.' }, { status: 400 });
+    }
+    if (!Array.isArray(books) || books.length === 0) {
       return NextResponse.json({ error: 'Please add at least one book.' }, { status: 400 });
     }
     for (const book of books) {
-      if (!book.bookTitle || !book.quantity || book.quantity < 1) {
+      if (
+        typeof book.bookTitle !== 'string' || !book.bookTitle || book.bookTitle.length > 300 ||
+        !Number.isInteger(book.quantity) || book.quantity < 1 || book.quantity > 999
+      ) {
         return NextResponse.json({ error: 'Each book must have a title and quantity.' }, { status: 400 });
       }
+    }
+    if (books.length > 50) {
+      return NextResponse.json({ error: 'Too many books in one order.' }, { status: 400 });
     }
 
     // Basic email format check

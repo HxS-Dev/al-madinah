@@ -14,6 +14,11 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;');
 }
 
+// Rejects oversized submissions (any text field over `max` characters).
+export function hasOversizedField(data: Record<string, unknown>, max = 5000): boolean {
+  return Object.values(data).some((v) => typeof v === 'string' && v.length > max);
+}
+
 // Honeypot filled in, or submitted faster than a human could (< 3 seconds).
 export function looksLikeBot(website?: string, loadedAt?: number): boolean {
   if (website) return true;

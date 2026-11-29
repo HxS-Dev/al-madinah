@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { EMAIL_REGEX, detailsEmailHtml, looksLikeBot, sendSiteEmail } from '@/app/lib/mailer';
+import { EMAIL_REGEX, detailsEmailHtml, hasOversizedField, looksLikeBot, sendSiteEmail } from '@/app/lib/mailer';
 
 interface GiftAidFormData {
   firstName: string;
@@ -24,6 +24,9 @@ export async function POST(request: NextRequest) {
     // Silently accept bot submissions so they get no signal
     if (looksLikeBot(body.website, body.loadedAt)) {
       return NextResponse.json({ success: true });
+    }
+    if (hasOversizedField(body as unknown as Record<string, unknown>)) {
+      return NextResponse.json({ error: 'One of the fields is too long.' }, { status: 400 });
     }
 
     const { firstName, surname, email, contact, address, donationAmount, giftAidConsent } = body;

@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { EMAIL_REGEX, detailsEmailHtml, looksLikeBot, sendSiteEmail } from '@/app/lib/mailer';
+import { EMAIL_REGEX, detailsEmailHtml, hasOversizedField, looksLikeBot, sendSiteEmail } from '@/app/lib/mailer';
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, message, website, loadedAt } = await request.json();
+    const body = await request.json();
+    const { name, email, message, website, loadedAt } = body;
 
     // Silently accept bot submissions so they get no signal
     if (looksLikeBot(website, loadedAt)) {
       return NextResponse.json({ success: true });
+    }
+    if (hasOversizedField(body)) {
+      return NextResponse.json({ error: 'One of the fields is too long.' }, { status: 400 });
     }
 
     if (!email || !message) {
